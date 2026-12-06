@@ -15,11 +15,13 @@ import javafx.scene.layout.VBox;
  */
 public class UserOpsForm {
 	
+	private final TextField usernameInput = new TextField();
+	private final PasswordField passwordInput = new PasswordField();
+
 	/**
 	 * The function to draw the elements of the user operations form.
 	 *
 	 * @return
-	 *   results
 	 */
 	public VBox draw(String applicationName) {
 		VBox results = new VBox(10,
@@ -27,7 +29,8 @@ public class UserOpsForm {
 			userField("username"),
 			userField("password"),
 			userOpsControls(),
-			forgotPasswordLink()
+			forgotPasswordLink(),
+			new Label("© 2026 Girdeux. All rights reserved.")
 		);
 
 		results.getStylesheets()
@@ -35,7 +38,6 @@ public class UserOpsForm {
 				.getResource("/application/resources/css/index.css")
 				.toExternalForm()
 			);
-
 		results.setAlignment(Pos.CENTER);
 		results.getStyleClass().add("user-ops-form");
 
@@ -59,17 +61,13 @@ public class UserOpsForm {
 		 */
 		switch (lbl) {
 			case "username":
-				TextField txtField = new TextField();
-				txtField.setPromptText("Enter your username");
-				fieldBox = new VBox(0, label, txtField);
-				// fieldBox.setAlignment(Pos.CENTER);
+				usernameInput.setPromptText("Enter your username");
+				fieldBox = new VBox(0, label, usernameInput);
 				fieldBox.getStyleClass().add("user-ops-form-field");
 				return fieldBox;
 			case "password":
-				PasswordField pswdField = new PasswordField();
-				pswdField.setPromptText("Enter your password");
-				fieldBox = new VBox(0, label, pswdField);
-				// fieldBox.setAlignment(Pos.CENTER);
+				passwordInput.setPromptText("Enter your password");
+				fieldBox = new VBox(0, label, passwordInput);
 				fieldBox.getStyleClass().add("user-ops-form-field");
 				return fieldBox;
 			default:
@@ -84,7 +82,9 @@ public class UserOpsForm {
 	 */
 	private HBox userOpsControls() {
 		Button loginButton = new Button("Login");
-		loginButton.setOnAction(evt -> login());
+		loginButton.setOnAction(evt ->
+			login(usernameInput.getText().trim(), passwordInput.getText())
+		);
 		Button signUpButton = new Button("Sign up");
 		signUpButton.setOnAction(evt -> signUp());
 		
@@ -94,7 +94,6 @@ public class UserOpsForm {
 		HBox results = new HBox(5, loginButton, signUpButton);
 		results.setAlignment(Pos.CENTER);
 		results.getStyleClass().add("user-ops-form-buttons");
-
 
 		return results;
 	}
@@ -113,6 +112,11 @@ public class UserOpsForm {
 		return name;
 	}
 	
+	/**
+	 * Initialize the link to recover the password.
+	 *
+	 * @return
+	 */
 	private Hyperlink forgotPasswordLink() {
 	    Hyperlink link = new Hyperlink("Forgot your password?");
 	    link.setOnAction(event ->
@@ -121,11 +125,31 @@ public class UserOpsForm {
 	    );
 	    return link;
 	}
-	
-	private void login() {
-		new Alert(Alert.AlertType.INFORMATION, "You can't yet login!").showAndWait();
+
+	/**
+	 * Login.
+	 *
+	 * @param username
+	 *   Username.
+	 * @param password
+	 *   Password.
+	 */
+	private void login(String username, String password) {
+		String msg =
+				"You can't yet login "
+				+ username
+				+ ", even though your password might be correct";
+		if (username.length() == 0 || password.length() == 0) {
+			new Alert(Alert.AlertType.ERROR, "Please type in your user credentials!").showAndWait();
+		} 
+		else {
+			new Alert(Alert.AlertType.INFORMATION, msg).showAndWait();
+		}
 	}
 	
+	/**
+	 * Sign up, create a user account.
+	 */
 	private void signUp() {
 		new Alert(Alert.AlertType.INFORMATION, "You can't yet sign up!").showAndWait();
 	}
