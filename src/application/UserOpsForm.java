@@ -1,7 +1,9 @@
 package application;
 
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -20,8 +22,23 @@ public class UserOpsForm {
 	 *   results
 	 */
 	public VBox draw(String applicationName) {
-		Label name = new Label(applicationName);
-		VBox results = new VBox(10, name, userField("username"), userField("password"), userOpsControls());
+		VBox results = new VBox(10,
+			loginTitle(applicationName),
+			userField("username"),
+			userField("password"),
+			userOpsControls(),
+			forgotPasswordLink()
+		);
+
+		results.getStylesheets()
+			.add(this.getClass()
+				.getResource("/application/resources/css/index.css")
+				.toExternalForm()
+			);
+
+		results.setAlignment(Pos.CENTER);
+		results.getStyleClass().add("user-ops-form");
+
 		return results;
 	}
 	
@@ -32,9 +49,10 @@ public class UserOpsForm {
 	 *   The label that defines the user field type.
 	 * @return
 	 */
-	private HBox userField(String lbl) {
+	private VBox userField(String lbl) {
 		Label label = new Label(lbl.substring(0, 1).toUpperCase() + lbl.substring(1));
-		HBox fieldBox = null;
+		label.getStyleClass().add("greeting-label");
+		VBox fieldBox = null;
 		
 		/**
 		 * Use the variable lbl to define the field type.
@@ -42,13 +60,17 @@ public class UserOpsForm {
 		switch (lbl) {
 			case "username":
 				TextField txtField = new TextField();
-				fieldBox = new HBox(10, label, txtField);
-				fieldBox.setAlignment(Pos.CENTER);
+				txtField.setPromptText("Enter your username");
+				fieldBox = new VBox(0, label, txtField);
+				// fieldBox.setAlignment(Pos.CENTER);
+				fieldBox.getStyleClass().add("user-ops-form-field");
 				return fieldBox;
 			case "password":
 				PasswordField pswdField = new PasswordField();
-				fieldBox = new HBox(10, label, pswdField);
-				fieldBox.setAlignment(Pos.CENTER);
+				pswdField.setPromptText("Enter your password");
+				fieldBox = new VBox(0, label, pswdField);
+				// fieldBox.setAlignment(Pos.CENTER);
+				fieldBox.getStyleClass().add("user-ops-form-field");
 				return fieldBox;
 			default:
 				return fieldBox;
@@ -65,19 +87,47 @@ public class UserOpsForm {
 		loginButton.setOnAction(evt -> login());
 		Button signUpButton = new Button("Sign up");
 		signUpButton.setOnAction(evt -> signUp());
+		
+		loginButton.getStyleClass().add("user-ops-form-button");
+		signUpButton.getStyleClass().add("user-ops-form-button");
 
-		HBox results = new HBox(10, loginButton, signUpButton);
+		HBox results = new HBox(5, loginButton, signUpButton);
 		results.setAlignment(Pos.CENTER);
+		results.getStyleClass().add("user-ops-form-buttons");
+
 
 		return results;
 	}
+
+	/**
+	 * Create a title for the login form.
+	 *
+	 * @param title
+	 *   The title of the application.
+	 * @return
+	 */
+	private Label loginTitle(String title) {
+		Label name = new Label(title.toUpperCase());
+		name.getStyleClass().add("user-ops-form-title");
+		name.setAlignment(Pos.CENTER);
+		return name;
+	}
+	
+	private Hyperlink forgotPasswordLink() {
+	    Hyperlink link = new Hyperlink("Forgot your password?");
+	    link.setOnAction(event ->
+	        new Alert(Alert.AlertType.ERROR,
+	            "Password reset is not available yet.").showAndWait()
+	    );
+	    return link;
+	}
 	
 	private void login() {
-		System.out.println("Logging in");
+		new Alert(Alert.AlertType.INFORMATION, "You can't yet login!").showAndWait();
 	}
 	
 	private void signUp() {
-		System.out.println("Signing up");
+		new Alert(Alert.AlertType.INFORMATION, "You can't yet sign up!").showAndWait();
 	}
 	
 }
