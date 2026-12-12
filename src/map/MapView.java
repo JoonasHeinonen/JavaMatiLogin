@@ -6,7 +6,7 @@ import javafx.scene.web.WebView;
 public class MapView {
 	public WebView draw() {
 		WebView webView = new WebView();
-		webView.setPrefSize(700, 450);
+		webView.setPrefSize(800, 500);
 		WebEngine engine = webView.getEngine();
 
 		engine.load(
