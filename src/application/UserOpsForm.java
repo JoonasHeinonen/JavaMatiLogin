@@ -1,5 +1,13 @@
 package application;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.CompletionException;
+
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -15,8 +23,12 @@ import javafx.scene.layout.VBox;
  */
 public class UserOpsForm {
 	
+	private static final URI LOGIN_URI = URI.create("http://localhost:8080/api/login");
+	private static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient();
+
 	private final TextField usernameInput = new TextField();
 	private final PasswordField passwordInput = new PasswordField();
+	private String accessToken;
 
 	/**
 	 * The function to draw the elements of the user operations form.
@@ -82,9 +94,11 @@ public class UserOpsForm {
 	 */
 	private HBox userOpsControls() {
 		Button loginButton = new Button("Login");
-		loginButton.setOnAction(evt ->
-			login(usernameInput.getText().trim(), passwordInput.getText())
-		);
+		loginButton.setOnAction(evt -> login(
+			usernameInput.getText().trim(),
+			passwordInput.getText(),
+			loginButton
+		));
 		Button signUpButton = new Button("Sign up");
 		signUpButton.setOnAction(evt -> signUp());
 		
@@ -134,17 +148,94 @@ public class UserOpsForm {
 	 * @param password
 	 *   Password.
 	 */
-	private void login(String username, String password) {
-		String msg =
-				"You can't yet login "
-				+ username
-				+ ", even though your password might be correct";
-		if (username.length() == 0 || password.length() == 0) {
+	private void login(String username, String password, Button loginButton) {
+		if (username.isEmpty() || password.isEmpty()) {
 			new Alert(Alert.AlertType.ERROR, "Please type in your user credentials!").showAndWait();
-		} 
-		else {
-			new Alert(Alert.AlertType.INFORMATION, msg).showAndWait();
+			return;
 		}
+
+		accessToken = null;
+		String requestBody = "{\"username\":\"" + escapeJson(username)
+			+ "\",\"password\":\"" + escapeJson(password) + "\"}";
+		HttpRequest request = HttpRequest.newBuilder(LOGIN_URI)
+			.header("Content-Type", "application/json")
+			.POST(HttpRequest.BodyPublishers.ofString(requestBody, StandardCharsets.UTF_8))
+			.build();
+
+		loginButton.setDisable(true);
+		HTTP_CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+			.whenComplete((response, error) -> Platform.runLater(() -> {
+				loginButton.setDisable(false);
+				if (error != null) {
+					Throwable cause = error instanceof CompletionException && error.getCause() != null
+						? error.getCause()
+						: error;
+					new Alert(Alert.AlertType.ERROR,
+						"Could not connect to JavaMatiBackend at localhost:8080. "
+							+ "Make sure the backend is running. (" + cause.getMessage() + ")"
+					).showAndWait();
+					return;
+				}
+
+				if (response.statusCode() >= 200 && response.statusCode() < 300) {
+					String token = response.body().trim();
+					if (token.isEmpty()) {
+						new Alert(Alert.AlertType.ERROR,
+							"JavaMatiBackend returned an empty login token."
+						).showAndWait();
+						return;
+					}
+					accessToken = token;
+					new Alert(Alert.AlertType.INFORMATION, "Login successful.").showAndWait();
+				} else if (response.statusCode() == 401) {
+					new Alert(Alert.AlertType.ERROR, "Invalid username or password.").showAndWait();
+				} else {
+					new Alert(Alert.AlertType.ERROR,
+						"Login failed. JavaMatiBackend returned HTTP " + response.statusCode() + "."
+					).showAndWait();
+				}
+			}));
+	}
+
+	private String escapeJson(String value) {
+		StringBuilder escaped = new StringBuilder(value.length());
+		for (int i = 0; i < value.length(); i++) {
+			char character = value.charAt(i);
+			switch (character) {
+				case '"':
+					escaped.append("\\\"");
+					break;
+				case '\\':
+					escaped.append("\\\\");
+					break;
+				case '\b':
+					escaped.append("\\b");
+					break;
+				case '\f':
+					escaped.append("\\f");
+					break;
+				case '\n':
+					escaped.append("\\n");
+					break;
+				case '\r':
+					escaped.append("\\r");
+					break;
+				case '\t':
+					escaped.append("\\t");
+					break;
+				default:
+					if (character < 0x20) {
+						escaped.append(String.format("\\u%04x", (int) character));
+					} else {
+						escaped.append(character);
+					}
+			}
+		}
+		return escaped.toString();
+	}
+
+	public String getAccessToken() {
+		return accessToken;
 	}
 	
 	/**
