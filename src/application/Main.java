@@ -4,7 +4,6 @@ import javafx.application.Application;
 import javafx.scene.layout.StackPane;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import user.UserOpsForm;
 import user.UserView;
 
@@ -13,6 +12,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+
         Scene scene = new Scene(new StackPane(), 800, 600);
 
         primaryStage.setTitle(APP_NAME);
@@ -20,7 +20,6 @@ public class Main extends Application {
         primaryStage.setScene(scene);
 
         showLogin(scene);
-
         primaryStage.show();
     }
 
@@ -28,7 +27,6 @@ public class Main extends Application {
         UserOpsForm form = new UserOpsForm(user ->
             scene.setRoot(new UserView(user, () -> showLogin(scene)).draw())
         );
-
         scene.setRoot(form.draw(APP_NAME));
     }
 
