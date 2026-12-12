@@ -5,7 +5,9 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.concurrent.CompletionException;
+import java.util.function.Consumer;
 
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -28,7 +30,12 @@ public class UserOpsForm {
 
 	private final TextField usernameInput = new TextField();
 	private final PasswordField passwordInput = new PasswordField();
+	private final Consumer<UserProfile> onLogin;
 	private String accessToken;
+
+	public UserOpsForm(Consumer<UserProfile> onLogin) {
+		this.onLogin = Objects.requireNonNull(onLogin);
+	}
 
 	/**
 	 * The function to draw the elements of the user operations form.
@@ -186,7 +193,7 @@ public class UserOpsForm {
 						return;
 					}
 					accessToken = token;
-					new Alert(Alert.AlertType.INFORMATION, "Login successful.").showAndWait();
+					onLogin.accept(new UserProfile(username));
 				} else if (response.statusCode() == 401) {
 					new Alert(Alert.AlertType.ERROR, "Invalid username or password.").showAndWait();
 				} else {
