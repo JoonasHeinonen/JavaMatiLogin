@@ -1,16 +1,19 @@
 package application;
 	
 import javafx.application.Application;
-import javafx.stage.Stage;
-import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import user.UserOpsForm;
+import user.UserView;
 
 public class Main extends Application {
 	private static final String APP_NAME = "Java Mati";
 
     @Override
     public void start(Stage primaryStage) {
-        Scene scene = new Scene(new StackPane(), 640, 480);
+        Scene scene = new Scene(new StackPane(), 800, 600);
 
         primaryStage.setTitle(APP_NAME);
         primaryStage.setResizable(false);

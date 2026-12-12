@@ -1,4 +1,4 @@
-package application;
+package user;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
