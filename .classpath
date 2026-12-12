@@ -6,25 +6,40 @@
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry exported="true" kind="lib" path="C:\Users\joona\Desktop\development\javafx-sdk-27.0.1.1\lib\javafx.base.jar">
+	<classpathentry exported="true" kind="lib" path="C:/Users/joona/Desktop/development/javafx-sdk-27.0.1.1/lib/javafx.base.jar">
 		<attributes>
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry exported="true" kind="lib" path="C:\Users\joona\Desktop\development\javafx-sdk-27.0.1.1\lib\javafx.controls.jar">
+	<classpathentry exported="true" kind="lib" path="C:/Users/joona/Desktop/development/javafx-sdk-27.0.1.1/lib/javafx.controls.jar">
 		<attributes>
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry exported="true" kind="lib" path="C:\Users\joona\Desktop\development\javafx-sdk-27.0.1.1\lib\javafx.fxml.jar">
+	<classpathentry exported="true" kind="lib" path="C:/Users/joona/Desktop/development/javafx-sdk-27.0.1.1/lib/javafx.fxml.jar">
 		<attributes>
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry exported="true" kind="lib" path="C:\Users\joona\Desktop\development\javafx-sdk-27.0.1.1\lib\javafx.graphics.jar">
+	<classpathentry exported="true" kind="lib" path="C:/Users/joona/Desktop/development/javafx-sdk-27.0.1.1/lib/javafx.graphics.jar">
 		<attributes>
 			<attribute name="module" value="true"/>
 		</attributes>
+	</classpathentry>
+	<classpathentry exported="true" kind="lib" path="C:/Users/joona/Desktop/development/javafx-sdk-27.0.1.1/lib/javafx.media.jar">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="C:/Users/joona/Desktop/development/javafx-sdk-27.0.1.1/lib/javafx.web.jar" rootpath="." sourcepath="C:/Users/joona/Desktop/development/javafx-sdk-27.0.1.1/lib/src.zip">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+		<accessrules>
+			<accessrule kind="accessible" pattern="javafx/*"/>
+			<accessrule kind="discouraged" pattern="com/sun/*"/>
+			<accessrule kind="discouraged" pattern="netscape/javascript/*"/>
+		</accessrules>
 	</classpathentry>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
